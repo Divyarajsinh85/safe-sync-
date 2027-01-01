@@ -1,5 +1,3 @@
-# safe-sync-
-safe sync
 # SafeSync
 
 SafeSync is a lightweight Android emergency alert app that lets users send quick SOS check-in alerts with their live GPS location via email, complete with home-screen widgets and a Google Apps Script backend.
