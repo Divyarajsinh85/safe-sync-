@@ -42,7 +42,11 @@ const $ = id => document.getElementById(id);
 const say = t => $('s').textContent = t;
 let taps = 0, timer;
 
+// emails from the QR link
+const params = new URLSearchParams(location.search);
+
 ['e1','e2','e3'].forEach(id => {
+  if (params.get(id)) localStorage.setItem(id, params.get(id));
   $(id).value = localStorage.getItem(id) || '';
   $(id).oninput = () => localStorage.setItem(id, $(id).value.trim());
 });
@@ -58,14 +62,19 @@ $('btn').onclick = () => {
 
 function send(n) {
   const to = $('e' + n).value.trim();
-  if (!to) { document.querySelector('details').open = true; return say('Add the email for ' + n + ' tap(s)'); }
+  if (!to) {
+    document.querySelector('details').open = true;
+    return say('Add the email for ' + n + ' tap(s)');
+  }
   say('Getting location...');
   navigator.geolocation.getCurrentPosition(async p => {
     say('Sending...');
     try {
       const q = new URLSearchParams({ to, lat: p.coords.latitude, lng: p.coords.longitude });
       say(await (await fetch(URL_ + '?' + q)).text());
-    } catch (err) { say('Not sent. Check your internet and try again'); }
+    } catch (err) {
+      say('Not sent. Check your internet and try again');
+    }
   }, err => say('Location error: ' + err.message),
      { enableHighAccuracy: true, timeout: 15000 });
 }
